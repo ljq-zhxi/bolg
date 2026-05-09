@@ -1,0 +1,9 @@
+${AnsiColor.BLUE}
+    ____        __
+   / __ )____  / /___ _
+  / __  / __ \/ / __ `/
+ / /_/ / /_/ / / /_/ /
+/_____/\____/_/\__, /
+              /____/
+${AnsiColor.BRIGHT_YELLOW}
+Version: ${application.version}${AnsiColor.DEFAULT}

@@ -1,0 +1,48 @@
+services:
+  bolg:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: bolg:local
+    container_name: bolg
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "8090:8090"
+    environment:
+      TZ: Asia/Shanghai
+      HALO_WORK_DIR: /root/.bolg
+      SPRING_CONFIG_LOCATION: optional:classpath:/;optional:file:/root/.bolg/
+    command:
+      - --spring.r2dbc.url=r2dbc:pool:mysql://mysql:3306/bolg
+      - --spring.r2dbc.username=root
+      - --spring.r2dbc.password=bolg
+      - --spring.sql.init.platform=mysql
+    volumes:
+      - bolg_mysql_workdir:/root/.bolg
+
+  mysql:
+    image: mysql:8.4
+    container_name: bolg-mysql
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_general_ci
+      - --explicit_defaults_for_timestamp=true
+    environment:
+      MYSQL_ROOT_PASSWORD: bolg
+      MYSQL_DATABASE: bolg
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-pbolg", "--silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    volumes:
+      - bolg_mysql_data:/var/lib/mysql
+
+volumes:
+  bolg_mysql_workdir:
+  bolg_mysql_data:

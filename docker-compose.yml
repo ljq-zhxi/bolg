@@ -1,0 +1,19 @@
+services:
+  bolg:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: bolg:local
+    container_name: bolg
+    restart: unless-stopped
+    ports:
+      - "8090:8090"
+    environment:
+      TZ: Asia/Shanghai
+      HALO_WORK_DIR: /root/.bolg
+      SPRING_CONFIG_LOCATION: optional:classpath:/;optional:file:/root/.bolg/
+    volumes:
+      - bolg_data:/root/.bolg
+
+volumes:
+  bolg_data:
